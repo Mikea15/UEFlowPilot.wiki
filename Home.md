@@ -2,6 +2,8 @@
 Flow Pilot is a UE plugin that answers the question: What if game play was handled with a behavior tree like data structure? Would this make designing, structuring, and handling gameplay easier?
 Flow Pilot uses a modular approach to handling gameplay flow. You'll find the common behavior tree like ideas with it, such as Sequence Tasks, Selector Tasks, Parallel Tasks, etc.
 
+> Join the Conversation on Discord : https://discord.gg/Qhh6wYyE
+
 ## Use case
 - Run behavior when Activated via an event (e.g. Trigger activates a Cutscene, Open a Door if we have a Key)
 - Create smart object interactions (e.g. Approach Door by distance, check inventory for key, open door)
