@@ -30,33 +30,23 @@ If this sound nice to you, head over to the [FlowPilot discord](https://discord.
 
 You can also DM me [@MichaelAdaixo](https://twitter.com/MichaelAdaixo) on X
 
-# Architecture Overview
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/d427b1ed-972a-4a7d-8240-4d9fb6c774f9)
-
-# Quick Demo Video
-https://www.youtube.com/watch?v=JAw-UT-Is3Y
-
-# BuiltIn Classes
 
 ## Main Classes
 - `Flow Actor Component`
     - This component runs the `UFlowPilotAsset`
         - add this component to any actor you want to be the owner of this flow control.
+    - Provides an execution mode so we can run the flow once, while succeeding, and other modes.
 - `Flow Actor`
     - ready made actor that contains the `UFlowActorComponent`
-    - you can inherit from this actor to add functionality to it (e.g. SmartObject doors, seats, etc..)
+    - you can inherit from this actor to add functionality to it
 
 ## Tasks Types
-We have 3 main Task categories:
+We have 2 main Task categories:
 - `FPTaskNode`
     - Flow tasks are the main tasks to execute code.
     - They have a `Tick` method
-    - They have a `Requirements` list of `FPConditionalNode` they call on `Tick` to verify if they can execute.
     - They have a `OnEnter` list of `Instant Tasks` they execute when Entering
     - They have a `OnExit` list of `Instant Tasks` they execute when Exiting
-- `FPConditionalNode`
-    - Return `true/false` if a `FlowTask` is allowed to continue execution.
-    - Their check is performed on `FPTaskNode::Tick` method
 - `FPInstantNode`
     - Contain an `Execute` method that is ran `OnEnter` or `OnExit` of a `FPTaskNode`
 
@@ -87,10 +77,3 @@ We have 3 main Task categories:
     - Class to inherit from to create your own BlueprintBase `FPInstantNode`
 - `PlaySound`
 - `PlaySound2D`
-
-### Provided ConditionalNodes:
-- `BlueprintBase`
-    - Class to inherit from to create your own BlueprintBase `FPConditionalNode`
-- `IsWithinRange`
-
-
