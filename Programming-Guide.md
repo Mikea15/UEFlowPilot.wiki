@@ -5,7 +5,7 @@ Each TaskNode will finish when its `Tick()` method returns anything different th
 See [FlowPilot Architecture](https://github.com/Mikea15/UEFlowPilot/wiki/Flow-Pilot-Architecture) page for lifecycle reference.
 
 ### UFPNode Interface
-```
+```cpp
 // UFPNode
 // One time setup at the start of the FlowPilot Execution.
 virtual void Setup(FFlowContext* InContext);
@@ -19,7 +19,7 @@ virtual void GetRuntimeDescription(TArray<FString>& OutLines) const {};
 This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
 
 ### UFPTaskNode Interface
-```
+```cpp
 // UFPTaskNode
 // Called when starting this Node. Returns true on success
 virtual bool Enter();
@@ -41,7 +41,7 @@ virtual uint32 GetNumChildNodes() const { return 0; }
 ```
 
 ### FlowPilot Instant Node
-```
+```cpp
 // UFPInstantNode
 // Called when FPTaskNode calls OnExit or OnEnter
 virtual void Execute() {};
@@ -50,7 +50,7 @@ virtual void Execute() {};
 
 # New FlowPilot Task Node Class
 Example "Open Door" interation
-```
+```cpp
 UCLASS(DisplayName="Interaction | Open Door")
 class MYGAME_API UFPTask_OpenDoor : public UFPTaskNode
 {
@@ -74,7 +74,7 @@ private:
 This Task doesn't tick and will return Success automatically after `Enter()` is called, on the next `Tick` frame.
 
 Example Implementation:
-```
+```cpp
 bool UFPTask_OpenDoor::Enter()
 {
 	AActor* Actor = FindActor(ActorReference);
