@@ -3,7 +3,7 @@
 Each TaskNode will finish when its `Tick()` method returns anything different than `EFPNodeREsult::InProgress`. If you don't override `FPTaskNode::Tick()`, the task will automatically `Succeed` after entering. If you need to wait, you have to override this method, and return your own value. See `FPTask_Delay` or other for reference.
 
 ## FlowPilot Node Implementable Methods
-See [InsertPage] FlowPilot Architecture page for lifecycle reference.
+See [FlowPilot Architecture](https://github.com/Mikea15/UEFlowPilot/wiki/Flow-Pilot-Architecture) page for lifecycle reference.
 
 ### UFPNode Interface
 ```
