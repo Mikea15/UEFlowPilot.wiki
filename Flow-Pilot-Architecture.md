@@ -1,5 +1,8 @@
 # Overview of how FlowPilot executed code.
 
+## Node Hierarchy
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/5a01c03e-3218-4a3a-88db-5b68e56a1768)
+
 ## FlowPilot Asset
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/29e994d8-36c9-4c13-b465-c340203e6258)
 
