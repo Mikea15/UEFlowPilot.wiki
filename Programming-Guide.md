@@ -2,27 +2,46 @@
 # FlowPilot Task Node
 Each TaskNode will finish when its `Tick()` method returns anything different than `EFPNodeREsult::InProgress`. If you don't override `FPTaskNode::Tick()`, the task will automatically `Succeed` after entering. If you need to wait, you have to override this method, and return your own value. See `FPTask_Delay` or other for reference.
 
-## Virtual Methods
-UFPNode
+## FlowPilot Node Implementable Methods
+See [InsertPage] FlowPilot Architecture page for lifecycle reference.
+
+### UFPNode Interface
 ```
 // UFPNode
+// One time setup at the start of the FlowPilot Execution.
 virtual void Setup(FFlowContext* InContext);
 //~UFPNode
 ```
 This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
 
-UFPTaskNode
+### UFPTaskNode Interface
 ```
 // UFPTaskNode
+// Called when starting this Node. Returns true on success
 virtual bool Enter();
+// Called on Tick. Will success automatically if not implemented by Child classes
 virtual EFPNodeResult Tick(float DeltaTime);
+// Called when Tick returns Succeeds
 virtual void Exit();
+// Called when FlowPilotComponent calls Abort.
 virtual void Abort();
-	
+
+// !! Implement if Task has Child TaskNodes !!
+// Returns true if has ChildNodes
 virtual bool HasChildNodes() const { return false; }
+// Returns the list of ChildNodes
 virtual void GetChildNodes(TArray<TObjectPtr<UFPTaskNode>>& OutChildNodes) PURE_VIRTUAL(,)
+// Returns the number of ChildNodes
 virtual uint32 GetNumChildNodes() const { return 0; }
 //~UFPTaskNode
+```
+
+### FlowPilot Instant Node
+```
+// UFPInstantNode
+// Called when FPTaskNode calls OnExit or OnEnter
+virtual void Execute() {};
+//~UFPInstantNode
 ```
 
 # New FlowPilot Task Node Class
