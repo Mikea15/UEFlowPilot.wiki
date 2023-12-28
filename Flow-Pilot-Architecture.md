@@ -18,7 +18,7 @@ Has one entry point to execute code.
 ## Components
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/f2fd421f-4709-4c10-8d94-369a37a836a5)
 
-_**FlowPilotComponent:**_ executes the FlowPilot asset given a set of options.
-**_FlowPilotSubsystem:_** handles global flow pilot systems, like actor reference caching, debug, etc.
+- _**FlowPilotComponent:**_ executes the FlowPilot asset given a set of options.
+- **_FlowPilotSubsystem:_** handles global flow pilot systems, like actor reference caching, debug, etc.
 
 
