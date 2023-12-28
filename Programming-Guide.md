@@ -2,6 +2,29 @@
 # FlowPilot Task Node
 Each TaskNode will finish when its `Tick()` method returns anything different than `EFPNodeREsult::InProgress`. If you don't override `FPTaskNode::Tick()`, the task will automatically `Succeed` after entering. If you need to wait, you have to override this method, and return your own value. See `FPTask_Delay` or other for reference.
 
+## Virtual Methods
+UFPNode
+```
+// UFPNode
+virtual void Setup(FFlowContext* InContext);
+//~UFPNode
+```
+This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
+
+UFPTaskNode
+```
+// UFPTaskNode
+virtual bool Enter();
+virtual EFPNodeResult Tick(float DeltaTime);
+virtual void Exit();
+virtual void Abort();
+	
+virtual bool HasChildNodes() const { return false; }
+virtual void GetChildNodes(TArray<TObjectPtr<UFPTaskNode>>& OutChildNodes) PURE_VIRTUAL(,)
+virtual uint32 GetNumChildNodes() const { return 0; }
+//~UFPTaskNode
+```
+
 # New FlowPilot Task Node Class
 Example "Open Door" interation
 ```
@@ -48,4 +71,29 @@ bool UFPTask_OpenDoor::Enter()
 ```
 
 
-# New BluePrint based FP Class
+# New Blueprint based FlowPilot Class
+To make a new FlowPilot Class in Blueprint.
+
+1. Create new Blueprint.
+2. Select `FPTask_BlueprintBase` or `FPInstant_BlueprintBase`
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/5fcea3ab-058d-47d3-ba5d-cc3f2cd7ec7b)
+
+3. Implement needed virtual methods with implementation details.
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/bc0fbc1a-6b6d-4fcc-855d-23b22fae5c78)
+
+4. Add need variables. For example, you'll want to add `FFlowActorReferences` so that you can tap into the FlowPilot System, of finding actors on scene, track and finding them via GameplayTags.
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/a1235b8c-edb9-42d5-ae3e-3c3da1f71206)
+
+Example implemetation of Turning an Array of Lights On/Off
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f3f3333-bcb6-45fb-81f3-61258554023f)
+
+5. Setup and Profit
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f44e1c0-d70e-488d-bbe7-cd78f242328e)
+
+
+
+
