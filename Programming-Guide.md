@@ -113,6 +113,10 @@ To make a new FlowPilot Class in Blueprint.
 Example implemetation of Turning an Array of Lights On/Off
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f3f3333-bcb6-45fb-81f3-61258554023f)
 
+4.1 (Optional) Implement Tick Method.
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/7570784d-274e-476f-81c6-c802a3d357fa)
+
 5. Setup and Profit
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f44e1c0-d70e-488d-bbe7-cd78f242328e)
