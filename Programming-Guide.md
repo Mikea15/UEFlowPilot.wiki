@@ -1,9 +1,3 @@
-# Creating a new FlowPilot Task
+# New Cpp FP Class
 
-## New Cpp FP Class
-
--- Stub.
-
-## New BP FP Class
-
--- 
+# New BluePrint based FP Class
