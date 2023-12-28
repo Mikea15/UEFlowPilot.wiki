@@ -1,4 +1,3 @@
-
 # FlowPilot Task Node
 Each TaskNode will finish when its `Tick()` method returns anything different than `EFPNodeREsult::InProgress`. If you don't override `FPTaskNode::Tick()`, the task will automatically `Succeed` after entering. If you need to wait, you have to override this method, and return your own value. See `FPTask_Delay` or other for reference.
 
@@ -10,6 +9,11 @@ See [FlowPilot Architecture](https://github.com/Mikea15/UEFlowPilot/wiki/Flow-Pi
 // UFPNode
 // One time setup at the start of the FlowPilot Execution.
 virtual void Setup(FFlowContext* InContext);
+
+#if !UE_BUILD_SHIPPING && !UE_BUILD_TEST
+// Describes debug output for node. 
+virtual void GetRuntimeDescription(TArray<FString>& OutLines) const {};
+#endif
 //~UFPNode
 ```
 This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
