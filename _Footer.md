@@ -1,1 +1,1 @@
-Discord Server : https://discord.gg/Qhh6wYyE
+Discord Server : https://discord.gg/sF9KjZ9qqj
