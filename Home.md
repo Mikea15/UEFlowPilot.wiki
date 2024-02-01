@@ -1,79 +1,32 @@
-# Flow Pilot
-Flow Pilot is a UE plugin that answers the question: What if game play was handled with a behavior tree like data structure? Would this make designing, structuring, and handling gameplay easier?
-Flow Pilot uses a modular approach to handling gameplay flow. You'll find the common behavior tree like ideas with it, such as Sequence Tasks, Selector Tasks, Parallel Tasks, etc.
+# FlowPilot
+**FlowPilot** is a simple, modular and extensible gameplay system that allows fast data-driven gameplay flow creation.
+
+FlowPilot is a sequencer for FlowPilot Task nodes that executes one node after another. When a TaskNode completes the next one starts by default. You can extend this functionality with built-in Selector or Parallel task node ot easily branch out different execution paths.
+FlowPilot is heavily inspired by behavior trees so you'll find the same concepts here: a Sequence runs TaskNodes until one fails, a Selector runs TaskNodes until one succeed, etc..
+
+Use FlowPilot for local behavior logic such as Interactions, when you don't need much information about the outside world. Or use it for global orchestration of events. You will find FlowActorReferences that fetch actors in the level, or via GameplayTags. 
+Combined with a simple but powerful caching functionality, the cost to find actors is paid upfront with Prefetch functionality.
 
 > Join the Conversation on Discord : https://discord.gg/sF9KjZ9qqj
 
-## Use case
-- Run behavior when Activated via an event (e.g. Trigger activates a Cutscene, Open a Door if we have a Key)
-- Create smart object interactions (e.g. Approach Door by distance, check inventory for key, open door)
-- Handle level transitions (Fade, Spawn Players and AI, Play Background Music, UnFade, Start Game Timer, Listen to Player Death, Listen to Reach level goal, Fade, Load Next Level)
-- and many more I'm sure you'll find out when creating your game.
+## Features
+- Start/Pause/Stop FlowPilot sequences
+- Inject FlowPilotAssets into FlowPilotAssets for maximum re-use flexibility
+- GameplayTag based Actor reference fetching and caching system
+- Integrated CPU Traces and Visual Logs on TaskNode internal methods for Performance monitoring
+- Large set of default nodes: Sequence, Selector, Parallel, Loop, Delay, FlowPilotAsset, Spawn Class, Despawn Actor, Load Level, (more to come)..
+- Easily Extend functionality by creating new TaskNodes via Cpp or Blueprint
 
-## Ok but why?
-Short Answer:
-Avoid Blueprint Spaghetti
+## Use cases
+- Game loop control:  Play Music, Fade Screen, Spawn Players, Initial AI Spawns. 
+- Level Reload conditions. Listen for Player Death.
+- Smart object interactions (e.g. Activate based on pre-conditions, play sound effects, etc)
 
-Long Answer:
-I wanted to re-create a game I had made in Unity, but didn't want o handle game sequences in Blueprint.
-Seemed cumbersome and most likely there could be a better and faster solution.
-Plus making it modular and in Cpp allowed me to keep it as fast as I can.
-Also, I like the challenge, so why not.
+FlowPilot is very versatile as its not made for a specific game genre, so adding new nodes for new functionality is highly game dependent. 
+FlowPilot aims to streamline level design, provide flexibility and ease of use when creating gameplay.
 
-## Where do I start
-
-The plugin is still very early in development, but you can grab the pre-release version from me.
-I'll have a few beta testers to try out FlowPilot first, before I eventually release it in the UE Marketplace.
-If people find it good enough and useful, then I'll think about reasonable pricing.
-
-If this sound nice to you, head over to the [FlowPilot discord](https://discord.gg/eb5TwJ6X) to get the ball rolling.
-
+## Help 
+Join Discord : https://discord.gg/sF9KjZ9qqj
 You can also DM me [@MichaelAdaixo](https://twitter.com/MichaelAdaixo) on X
+Raise issues: https://github.com/Mikea15/UEFlowPilot/issues
 
-
-## Main Classes
-- `Flow Actor Component`
-    - This component runs the `UFlowPilotAsset`
-        - add this component to any actor you want to be the owner of this flow control.
-    - Provides an execution mode so we can run the flow once, while succeeding, and other modes.
-- `Flow Actor`
-    - ready made actor that contains the `UFlowActorComponent`
-    - you can inherit from this actor to add functionality to it
-
-## Tasks Types
-We have 2 main Task categories:
-- `FPTaskNode`
-    - Flow tasks are the main tasks to execute code.
-    - They have a `Tick` method
-    - They have a `OnEnter` list of `Instant Tasks` they execute when Entering
-    - They have a `OnExit` list of `Instant Tasks` they execute when Exiting
-- `FPInstantNode`
-    - Contain an `Execute` method that is ran `OnEnter` or `OnExit` of a `FPTaskNode`
-
-### Provided FPTaskNode
-- `BlueprintBase`
-    - Class to inherit from to create your own BlueprintBase `FPTaskNode`
-- `Delay`
-- `Spawn Class`
-- `Despawn Actor`
-- `Flow Actor Control`
-    - You can control Flow of another Actor
-- `Flow Asset`
-    - Include FlowAsset into another Asset to keep re-usable pieces of gameplay modular.
-- `LoadLevel`
-- `Loop`
-- `Parallel Node`
-    - Various success modes (all success, any success, all fail, any fail)
-- `Selector`
-    - Will run task after task until one succeeds.
-- `Sequence`
-    - Will run task after task until one fails.
-- `Trigger Distance`
-- `Trigger Volume`
-- `Unload Streamed Level`
-
-### Provided InstantNodes:
-- `BlueprintBase`
-    - Class to inherit from to create your own BlueprintBase `FPInstantNode`
-- `PlaySound`
-- `PlaySound2D`
