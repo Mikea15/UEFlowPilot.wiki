@@ -85,29 +85,36 @@ protected:
 We're just implementing `Setup()` and `Enter()` here. `Setup()` because we'll want to prefetch/cache the Actor References and `Enter()` only because we can execute all our code in there and exit without running long operations in `Tick()`.
 
 ```cpp
+void UFPTask_OpenChest::Setup(FFlowContext* InContext)
+{
+    Super::Setup(InContext);
+    PrefetchActor(ActorReference);
+    PrefetchActor(ChestActorReference);
+}
+
 bool UFPTask_OpenChest::Enter()
 {
-	AActor* Actor = FindActor(ActorReference);
-	if (!IsValid(Actor))
-	{
-		return false;
-	}
-	
-	AActor* ChestActor = FindActor(ChestActorReference);
-	if (!IsValid(ChestActor))
-	{
-		return false;
-	}
+    AActor* Actor = FindActor(ActorReference);
+    if (!IsValid(Actor))
+    {
+        return false;
+    }
+    
+    AActor* ChestActor = FindActor(ChestActorReference);
+    if (!IsValid(ChestActor))
+    {
+        return false;
+    }
 
-	AChest* ChestActor = Cast<AChest>(ChestActor);
-	if(!IsValid(ChestActor))
-	{
-		return false;
-	}
-	
-	// Calling Functionality of the Chest, and providing the Actor who interacted with it.
-	// Assumes OpenChest returns True on Success.
-	return ChestActor->OpenChest(Actor);
+    AChest* ChestActor = Cast<AChest>(ChestActor);
+    if(!IsValid(ChestActor))
+    {
+        return false;
+    }
+    
+    // Calling Functionality of the Chest, and providing the Actor who interacted with it.
+    // Assumes OpenChest returns True on Success.
+    return ChestActor->OpenChest(Actor);
 }
 ```
 
