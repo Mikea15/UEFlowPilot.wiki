@@ -26,7 +26,7 @@ FlowPilot is very versatile as its not made for a specific game genre, so adding
 FlowPilot aims to streamline level design, provide flexibility and ease of use when creating gameplay.
 
 ## Help 
-Join Discord : https://discord.gg/sF9KjZ9qqj
-You can also DM me [@MichaelAdaixo](https://twitter.com/MichaelAdaixo) on X
-Raise issues: https://github.com/Mikea15/UEFlowPilot/issues
+- Join Discord : https://discord.gg/sF9KjZ9qqj
+- You can also DM me [@MichaelAdaixo](https://twitter.com/MichaelAdaixo) on X
+- Raise issues: https://github.com/Mikea15/UEFlowPilot/issues
 
