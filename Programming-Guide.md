@@ -115,30 +115,38 @@ bool UFPTask_OpenChest::Enter()
 Hopefully this simple example allows you to understand how we can create simple TaskNodes and re-use them.
 
 # Creating a new FPTaskNode in Blueprint
+As a simple example, we'll create a TaskNode that Toggles Actors Visibility in Game.
 
 1. Create new Blueprint and Select `FPTask_BlueprintBase` as the Parent Class.
 
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/5fcea3ab-058d-47d3-ba5d-cc3f2cd7ec7b)
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/4c7d3d37-e63b-4b6b-a9ff-0f2c2a481225)
 
-3. Implement needed virtual methods with implementation details.
+2. We need to add the parameters needed to make it generic, so we can re-use the TaskNode. I'll want an Actor Reference.
 
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/bc0fbc1a-6b6d-4fcc-855d-23b22fae5c78)
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/fda8d198-77d1-49bf-bd65-86b6b0e29795)
 
-4. Add needed variables i.e. `FFlowActorReference`
+3. I'll add a Boolean to Toggle Visibility On or Off
 
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/a1235b8c-edb9-42d5-ae3e-3c3da1f71206)
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/186501af-5169-4e22-b107-ebd9bba315b3)
 
-Sample Implementation of Turning On/Off LightComponents on a List (`TArray`) of ActorReferences.
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f3f3333-bcb6-45fb-81f3-61258554023f)
+4. I'm implementing the Setup method, so I can Prefetch the Actor References.
 
-4.1 (Optional) Implement Tick Method.
-! If you implement tick, make sure you call the Return Node with `Succeeded` or `Failed` otherwise execution doesn't stop (unless this is aborted by another Task. i.e. Parallel Node).
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/378a68cd-8036-4c6f-9aaa-abf83dbb1a8e)
 
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/7570784d-274e-476f-81c6-c802a3d357fa)
+5. I'll now implement the `Enter()` method.
 
-5. Ready to use.
+I'll start by calling `Find All Actors` of that Reference. The way I'm planning to use this node is to fetch all Actors that have the same GameplayTag. This method returns an array of all Actors it could find.
 
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f44e1c0-d70e-488d-bbe7-cd78f242328e)
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/e3a114b7-05a8-46b1-ac1c-0a7f116efc89)
+
+Next step is looping through the Actor pointers in the array and Setting their "Hidden In Game" boolean value. Without forgeting to call the Return Nodes.
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3fade883-595d-4549-943a-bc5917d40fae)
+
+5. We can now use the Node in our FlowPilot Asset
+
+![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/469e5d00-1665-4dc8-966f-4aff60c23a81)
+
 
 
 
