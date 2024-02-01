@@ -15,13 +15,7 @@ When a node returns `Succeed`, its `Exit()` method is called, and we `Enter()` t
 ## FlowPilot Node Implementable Methods
 See [FlowPilot Architecture](https://github.com/Mikea15/UEFlowPilot/wiki/Flow-Pilot-Architecture) page for lifecycle reference.
 
-### UFPNode Interface
-```cpp
-
-```
-This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
-
-### UFPTaskNode Interface
+## UFPTaskNode Interface
 ```cpp
 	// UFPTaskNode
 	// Setups Node. Called once per FlowPilotExecution, even after restarts.
