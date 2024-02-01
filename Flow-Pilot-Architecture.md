@@ -1,27 +1,33 @@
 # Overview of how FlowPilot executed code.
 
-## Node Hierarchy
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/203f83ac-859b-4df5-ab7e-9fefe7a0cf1c)
+// TODO Update FlowArchitecture
 
-## FlowPilot Asset
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/29e994d8-36c9-4c13-b465-c340203e6258)
+# Components Classes
 
-Defines a set of FlowPilot Task nodes to be executed by a FlowPilotComponent
+| Components | Description                                                   |
+|--------------------|---------------------------------------------------------------|
+| FlowPilotComponent | Entry point to execute a FlowPilotAsset|
+| FlowPilotSystemComponent | Handles Prefetching and Caching Externally references actors (via gameplay tag) |
 
-## FlowPilot TaskNode
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/b7023dca-e984-4ec0-bff5-e5752d32d88b)
+# FlowPilot TaskNodes
 
-Defines gameplay behavior. Has many execution points that can be overriden. Can call FPInstantNodes _**on Enter**_ and _**on Exit**_.
-
-## FlowPilot InstantNode
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/7ebfa282-d7b8-4f66-8a06-426c83588e49)
-
-Has one entry point to execute code.
-
-## Components
-![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/f2fd421f-4709-4c10-8d94-369a37a836a5)
-
-- _**FlowPilotComponent:**_ executes the FlowPilot asset given a set of options.
-- **_FlowPilotSubsystem:_** handles global flow pilot systems, like actor reference caching, debug, etc.
+| FPTaskNode | Description |
+|:-----:|----------------|
+| Sequence | Base TaskNode that will run each node in sequence while they succeed. Stops at the first node that Fails. |
+| Selector | Tries to run nodes one by one, but will only execute one that succeed. Will Try to run the next node if the previous fails |
+| BlueprintBase | BlueprintBase node that is the Parent Class for any TaskNode created via Blueprint |
+| Delay | Waits for a certain amount of time and succeeds |
+| Despawn Actor | Will fetch and despawn an Actor |
+| FlowActorControl | Can Start/Stop/Pause another FlowPilotComponent |
+| FlowAsset | Can execute the Flow from another FlowPilot Asset |
+| LoadLevel | Loads a level |
+| Loop | Executes a Node any number of times, or infinitely |
+| Parallel | Executes a Set of nodes at the same frame. Has multiple exit conditions, 'AnySucceed', 'AnyFails', 'AllSucceed', 'AllFail' |
+| Play Sound | Plays a 3D Sound |
+| Play Sound 2D | Plays a 2D Sound |
+| Spawn Class | Spawns any Class into the game. Can add GameplayTags to this actor after spawn. |
+| Trigger Distance | Succeeds when the distance is met |
+| Trigger Volume | Succeeds when an Actor meets the OnEnter, or OnExit condition. |
+| Unload Streamed Level | Unloads a Streamed Level 
 
 
