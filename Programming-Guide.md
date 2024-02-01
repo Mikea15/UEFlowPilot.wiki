@@ -1,104 +1,121 @@
 # FlowPilot Task Node
-Each TaskNode will finish when its `Tick()` method returns anything different than `EFPNodeREsult::InProgress`. If you don't override `FPTaskNode::Tick()`, the task will automatically `Succeed` after entering. If you need to wait, you have to override this method, and return your own value. See `FPTask_Delay` or other for reference.
+This page will guide you on how to create a new FPTaskNode in Cpp and in Blueprint. 
+
+Lets begin by understanding what's a node, which methods it's running and what you must do to properly implement them.
+
+## Anatomy of a TaskNode
+Each TaskNode has a `Setup()` method. This is called at the beginning of the FlowPilotComponent execution, once, per-tasknode! This is important. This method is where you'd execute code only once (i.e. Prefetching a set of actors)
+
+FlowPilotComponent will then start by entering the first TaskNode by calling its `Enter()` method. `Enter()` returns true or false whether it succeeded entering the node. Upon success, `Tick()` is called. 
+
+This is where most of the logic happens (although you can do that in `Enter()` if you don't need to run `Tick()`.). Here, returning `EFPTaskNodeResult::Succeed` or others will either complete, continue or fail/error the execution.
+
+When a node returns `Succeed`, its `Exit()` method is called, and we `Enter()` the next node in the sequence.
 
 ## FlowPilot Node Implementable Methods
 See [FlowPilot Architecture](https://github.com/Mikea15/UEFlowPilot/wiki/Flow-Pilot-Architecture) page for lifecycle reference.
 
 ### UFPNode Interface
 ```cpp
-// UFPNode
-// One time setup at the start of the FlowPilot Execution.
-virtual void Setup(FFlowContext* InContext);
 
-#if !UE_BUILD_SHIPPING && !UE_BUILD_TEST
-// Describes debug output for node. 
-virtual void GetRuntimeDescription(TArray<FString>& OutLines) const {};
-#endif
-//~UFPNode
 ```
 This is called once at the start of FlowPilot execution, for all Tasks in the FlowPilot Asset.
 
 ### UFPTaskNode Interface
 ```cpp
-// UFPTaskNode
-// Called when starting this Node. Returns true on success
-virtual bool Enter();
-// Called on Tick. Will success automatically if not implemented by Child classes
-virtual EFPNodeResult Tick(float DeltaTime);
-// Called when Tick returns Succeeds
-virtual void Exit();
-// Called when FlowPilotComponent calls Abort.
-virtual void Abort();
+	// UFPTaskNode
+	// Setups Node. Called once per FlowPilotExecution, even after restarts.
+	virtual void Setup(FFlowContext* InContext);
+	// Called when starting this Node. Returns true on success
+	virtual bool Enter();
+	// Called on Tick. Will success automatically if not implemented by Child classes
+	virtual EFPNodeResult Tick(float DeltaTime);
+	// Called when Tick returns Succeeds
+	virtual void Exit();
+	// Resets all nodes into their Setup States
+	virtual void Reset();
 
-// !! Implement if Task has Child TaskNodes !!
-// Returns true if has ChildNodes
-virtual bool HasChildNodes() const { return false; }
-// Returns the list of ChildNodes
-virtual void GetChildNodes(TArray<TObjectPtr<UFPTaskNode>>& OutChildNodes) PURE_VIRTUAL(,)
-// Returns the number of ChildNodes
-virtual uint32 GetNumChildNodes() const { return 0; }
-//~UFPTaskNode
+	// !! Implement if Task has Child TaskNodes !!
+	// Returns true if has ChildNodes
+	virtual bool HasChildNodes() const { return false; }
+	// Returns the list of ChildNodes
+	virtual void GetChildNodes(TArray<TObjectPtr<UFPTaskNode>>& OutChildNodes) PURE_VIRTUAL(,)
+	// Returns the number of ChildNodes
+	virtual uint32 GetNumChildNodes() const { return 0; }
+	
+#if WITH_EDITOR
+	// Returns true if valid. Child nodes should implement their Validations
+	virtual bool IsNodeDataValid(FDataValidationContext& InContext) { return true; }
+#endif
+
+#if !UE_BUILD_SHIPPING && !UE_BUILD_TEST
+    // Gathers information to display to debug view about node.
+	virtual void GetRuntimeDescription(TArray<FString>& OutLines) const {};
+#endif
+	//~UFPTaskNode
 ```
 
-### FlowPilot Instant Node
-```cpp
-// UFPInstantNode
-// Called when FPTaskNode calls OnExit or OnEnter
-virtual void Execute() {};
-//~UFPInstantNode
-```
+# Creating a new FPTaskNode in Code
+As an example, lets imagine you've created a Chest in your game. This chest can be opened and you can grab its contents.
 
-# New FlowPilot Task Node Class
-Example "Open Door" interation
+We'll create a FPTaskNode called `OpenChest`
 ```cpp
-UCLASS(DisplayName="Interaction | Open Door")
-class MYGAME_API UFPTask_OpenDoor : public UFPTaskNode
+UCLASS(DisplayName="Interaction | Open Chest")
+class MYGAME_API UFPTask_OpenChest : public UFPTaskNode
 {
 	GENERATED_BODY()
 	
 public:
-	UFPTask_OpenDoor();
+	UFPTask_OpenChest();
 	
 	virtual void Setup(FFlowContext* InContext) override;
 	virtual bool Enter() override;
 
 protected:
-	// First Actor Tag
+	// Actor interacting with the Chest
 	UPROPERTY(EditAnywhere, Category = "Flow Pilot")
 	FFlowActorReference ActorReference;
-
-private:
-
+	
+	// Chest Actor Reference
+	UPROPERTY(EditAnywhere, Category = "Flow Pilot")
+	FFlowActorReference ChestActorReference;
 };
 ```
-This Task doesn't tick and will return Success automatically after `Enter()` is called, on the next `Tick` frame.
 
-Example Implementation:
+We're just implementing `Setup()` and `Enter()` here. `Setup()` because we'll want to prefetch/cache the Actor References and `Enter()` only because we can execute all our code in there and exit without running long operations in `Tick()`.
+
 ```cpp
-bool UFPTask_OpenDoor::Enter()
+bool UFPTask_OpenChest::Enter()
 {
 	AActor* Actor = FindActor(ActorReference);
 	if (!IsValid(Actor))
 	{
 		return false;
 	}
+	
+	AActor* ChestActor = FindActor(ChestActorReference);
+	if (!IsValid(ChestActor))
+	{
+		return false;
+	}
 
-	ASingleDoor* SingleDoor = Cast<ASingleDoor>(Actor);
-	if(!IsValid(SingleDoor))
+	AChest* ChestActor = Cast<AChest>(ChestActor);
+	if(!IsValid(ChestActor))
 	{
 		return false;
 	}
 	
-	return SingleDoor->OpenDoor(GetFlowOwningActor());
+	// Calling Functionality of the Chest, and providing the Actor who interacted with it.
+	// Assumes OpenChest returns True on Success.
+	return ChestActor->OpenChest(Actor);
 }
 ```
 
+Hopefully this simple example allows you to understand how we can create simple TaskNodes and re-use them.
 
-# New Blueprint based FlowPilot Class
-To make a new FlowPilot Class in Blueprint.
+# Creating a new FPTaskNode in Blueprint
 
-1. Create new Blueprint.
-2. Select `FPTask_BlueprintBase` or `FPInstant_BlueprintBase`
+1. Create new Blueprint and Select `FPTask_BlueprintBase` as the Parent Class.
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/5fcea3ab-058d-47d3-ba5d-cc3f2cd7ec7b)
 
@@ -106,18 +123,19 @@ To make a new FlowPilot Class in Blueprint.
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/bc0fbc1a-6b6d-4fcc-855d-23b22fae5c78)
 
-4. Add need variables. For example, you'll want to add `FFlowActorReferences` so that you can tap into the FlowPilot System, of finding actors on scene, track and finding them via GameplayTags.
+4. Add needed variables i.e. `FFlowActorReference`
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/a1235b8c-edb9-42d5-ae3e-3c3da1f71206)
 
-Example implemetation of Turning an Array of Lights On/Off
+Sample Implementation of Turning On/Off LightComponents on a List (`TArray`) of ActorReferences.
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f3f3333-bcb6-45fb-81f3-61258554023f)
 
 4.1 (Optional) Implement Tick Method.
+! If you implement tick, make sure you call the Return Node with `Succeeded` or `Failed` otherwise execution doesn't stop (unless this is aborted by another Task. i.e. Parallel Node).
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/7570784d-274e-476f-81c6-c802a3d357fa)
 
-5. Setup and Profit
+5. Ready to use.
 
 ![image](https://github.com/Mikea15/UEFlowPilot/assets/1379861/3f44e1c0-d70e-488d-bbe7-cd78f242328e)
 
